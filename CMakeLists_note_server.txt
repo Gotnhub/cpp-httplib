@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.14.0 FATAL_ERROR)
+
+project(note_server LANGUAGES CXX)
+
+# Require C++11
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Threads needed for <thread> on some systems, and for <pthread.h> on Linux
+set(THREADS_PREFER_PTHREAD_FLAG TRUE)
+find_package(Threads REQUIRED)
+
+# Add executable
+add_executable(note_server note_server.cc)
+
+# Include directory for httplib.h
+target_include_directories(note_server PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+
+# Link libraries
+target_link_libraries(note_server PRIVATE
+    Threads::Threads
+    $<$<PLATFORM_ID:Windows>:ws2_32>
+    $<$<PLATFORM_ID:Windows>:crypt32>
+)
